@@ -6,12 +6,12 @@ INPUT_PATH = Path(__file__).parent.parent / "input"
 
 def solve(part: int = 1) -> int:
     lines = read_input()
-    most_common = find_most_commonm(lines)
+    most_common = find_most_commonm(lines, part)
     # print(str(most_common))
     return math.prod(most_common)
 
 
-def find_most_commonm(items: list[str]) -> list[int]:
+def find_most_commonm(items: list[str], part: int) -> list[int]:
     maps = {}
     for item in items:
         current = maps.get(item)
@@ -19,7 +19,9 @@ def find_most_commonm(items: list[str]) -> list[int]:
             current = []
             maps[item] = current
         current.append(int(item))
-    sorted_maps = sorted(maps.values(), reverse=True, key=lambda val: len(val))
+
+    rev = part == 1
+    sorted_maps = sorted(maps.values(), reverse=rev, key=lambda val: len(val))
     # print(str(maps))
     # print(str(sorted_maps))
     return [sorted_maps[0][0], sorted_maps[1][0], sorted_maps[2][0]]
