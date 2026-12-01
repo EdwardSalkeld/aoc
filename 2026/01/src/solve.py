@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 
 INPUT_PATH = Path(__file__).parent.parent / "input"
@@ -5,7 +6,23 @@ INPUT_PATH = Path(__file__).parent.parent / "input"
 
 def solve(part: int = 1) -> int:
     lines = read_input()
-    return 0
+    most_common = find_most_commonm(lines)
+    # print(str(most_common))
+    return math.prod(most_common)
+
+
+def find_most_commonm(items: list[str]) -> list[int]:
+    maps = {}
+    for item in items:
+        current = maps.get(item)
+        if not current:
+            current = []
+            maps[item] = current
+        current.append(int(item))
+    sorted_maps = sorted(maps.values(), reverse=True, key=lambda val: len(val))
+    # print(str(maps))
+    # print(str(sorted_maps))
+    return [sorted_maps[0][0], sorted_maps[1][0], sorted_maps[2][0]]
 
 
 def main() -> None:
