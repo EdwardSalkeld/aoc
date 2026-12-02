@@ -14,13 +14,16 @@ def read(name: str) -> str | None:
 
 class TestExample(unittest.TestCase):
     def check_part(self, part: int) -> None:
-        answer = read(f"answer{part}")
-        if not answer:
+        answer_raw = read(f"answer{part}")
+        if not answer_raw:
             self.skipTest(f"no answer{part} yet")
+            return
+        answer = [int(x) for x in answer_raw.split(",")]
         # Some puzzles give part 2 its own example.
         example = read(f"example{part}") or read("example") or ""
+
         with patch("src.solve.read_input", return_value=example.splitlines()):
-            self.assertEqual(str(solve.solve(part=part)), answer)
+            self.assertEqual(solve.solve(part=part), answer)
 
     def test_part1(self):
         self.check_part(1)

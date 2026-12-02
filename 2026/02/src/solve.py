@@ -3,9 +3,27 @@ from pathlib import Path
 INPUT_PATH = Path(__file__).parent.parent / "input"
 
 
-def solve(part: int = 1) -> int:
+def solve(part: int = 1) -> list[int]:
     lines = read_input()
-    return 0
+    return [solve_line(line, part) for line in lines]
+
+
+def solve_line(line: str, part: int) -> int:
+    sequence = "roygbv"
+    base = len(sequence)
+    mapped = {raw: pos for pos, raw in enumerate(sequence)}
+    pos = 0
+    for c in line:
+        target = mapped[c]
+        current_pos_base = pos % base
+        calc = base - current_pos_base + target
+        mod_cal = calc % base
+        if mod_cal == 0:
+            mod_cal = base
+        # print(f"Start {pos} CPB={current_pos_base} T={target} A={mod_cal}")
+        pos += mod_cal
+
+    return pos
 
 
 def main() -> None:
