@@ -5,6 +5,8 @@ INPUT_PATH = Path(__file__).parent.parent / "input"
 
 def solve(part: int = 1) -> list[int]:
     lines = read_input()
+    if part == 2:
+        lines = [rearrange(line) for line in lines]
     return [solve_line(line, part) for line in lines]
 
 
@@ -24,6 +26,15 @@ def solve_line(line: str, part: int) -> int:
         pos += mod_cal
 
     return pos
+
+
+def rearrange(line: str) -> str:
+    built = ""
+    for c in "rvbgyo":
+        count = line.count(c)
+        built += count * c
+
+    return built
 
 
 def main() -> None:
