@@ -4,9 +4,10 @@ INPUT_PATH = Path(__file__).parent.parent / "input"
 
 
 def solve(part: int = 1) -> int:
-    if part != 1:
-        return 1
     lines = read_input()
+    if part == 2:
+        line = "".join(lines)
+        lines = [line]
     answers = [solve_line(line) for line in lines]
     return sum(answers)
 
