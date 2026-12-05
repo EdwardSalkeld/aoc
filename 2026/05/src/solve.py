@@ -1,7 +1,6 @@
-from dis import Instruction
 import itertools
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 INPUT_PATH = Path(__file__).parent.parent / "input"
 
@@ -9,26 +8,33 @@ type ButtonFn = Callable[[int], int]
 
 
 class Button:
-    fn: ButtonFn
+    _fn: ButtonFn
     title: str
 
     def __init__(self, title: str, fn: ButtonFn):
         self.title = title
-        self.fn = fn
+        self._fn = fn
+
+    def fn(self, input: int) -> int:
+        output = self._fn(input)
+        if output >= 10000:
+            return input
+        return output
 
 
 def solve(part: int = 1) -> int:
     lines = read_input()
     buttons = parse_buttons(lines[0])
     possible_numbers = {0}
-    for btns in combine_buttons(buttons):
-        d = 0
-        for btn in btns:
-            d = btn.fn(d)
-        titles = " ".join([btn.title for btn in btns])
-        possible_numbers.add(d)
-
-    print(str(possible_numbers))
+    if part == 1:
+        for btns in combine_buttons(buttons):
+            d = 0
+            for btn in btns:
+                d = btn.fn(d)
+            titles = " ".join([btn.title for btn in btns])
+            possible_numbers.add(d)
+    else:
+        possible_numbers = clever_jabbing(buttons)
     return sum(possible_numbers)
 
 
@@ -98,6 +104,24 @@ def bksp(input: int) -> int:
     if input < 10:
         return 0
     return int(input / 10)
+
+
+def clever_jabbing(btns: list[Button]):
+    numbers_found = set()
+    numbers_tried = set()
+
+    numbers_found.add(0)
+    candidates = numbers_found - numbers_tried
+    while candidates:
+        for c in candidates:
+            for btn in btns:
+                result = btn.fn(c)
+                numbers_found.add(result)
+            numbers_tried.add(c)
+        candidates = numbers_found - numbers_tried
+    print(f"Found {len(numbers_found)} numbers")
+    print(f"Total = {sum(numbers_found)}")
+    return numbers_found
 
 
 def main() -> None:
