@@ -8,6 +8,8 @@ def solve(part: int = 1) -> str:
     seed = lines[0].split()[1]
     start_ix = int(lines[1].split(": ")[1]) - 1
 
+    if part == 2:
+        start_ix += 100000000000000
     phrase_len = int(lines[2].split(": ")[1])
     sequence = list(seed)
     iterations = 0
@@ -18,6 +20,12 @@ def solve(part: int = 1) -> str:
         # print("".join(sequence))
         if iterations % 10 == 0:
             print(f"{iterations} loops. Short by {end_ix - len(sequence)}")
+        if part == 2 and iterations == 100:
+            with open("str.dump", "w") as f:
+                f.write("".join(sequence))
+            raise ValueError("Dumped str")
+            # if check_for_repetition(sequence):
+            #     raise ValueError(f"Found rep at {iterations}")
     return "".join(sequence[start_ix:end_ix])
 
 
@@ -38,9 +46,21 @@ def apply_step(sequence: list[str], step: int) -> None:
     sequence.extend(new_part)
 
 
+def check_for_repetition(seq: list[str]) -> bool:
+    for part_len in range(int(len(seq) / 2)):
+        if part_len == 0:
+            continue
+        p1 = seq[0:part_len]
+        p2 = seq[part_len : 2 * part_len]
+        if p1 == p2:
+            print(f"FULL: {seq}. PART: {p1}")
+            return True
+    return False
+
+
 def main() -> None:
     print(f"Part One: {solve()}")
-    # print(f"Part Two: {solve(part=2)}")
+    print(f"Part Two: {solve(part=2)}")
 
 
 def read_input() -> list[str]:
